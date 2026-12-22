@@ -105,9 +105,22 @@ test('uses the official standard GPT-6.1 Sol and Terra rates', () => {
   assert.ok(Math.abs(estimate.cost - (300000 * 4 + 1000 * 15) / 1e6) < 1e-9);
 });
 
-test('uses the current GPT-5.6 Sol promotional rates', () => {
+test('prices GPT-5.6 Sol at its list rate now that the promotion has ended', () => {
   const pricing = _test.getPricing('gpt-5.6-sol');
-  assert.deepEqual([pricing.input * 1e6, pricing.cachedInput * 1e6, pricing.output * 1e6].map((n) => Number(n.toFixed(4))), [4, 0.4, 20]);
+  assert.deepEqual([pricing.input * 1e6, pricing.cachedInput * 1e6, pricing.output * 1e6].map((n) => Number(n.toFixed(4))), [5, 0.5, 30]);
+});
+
+test('prices GPT-6.2 Sol and GPT-6.2/6.3 Astra at their own rates', () => {
+  const rates = (m) => { const p = _test.getPricing(m); return [p.input, p.cachedInput, p.output].map((n) => Number((n * 1e6).toFixed(4))); };
+  assert.deepEqual(rates('gpt-6.2-sol'), [2, 0.1, 10]);
+  assert.deepEqual(rates('gpt-6.2-astra'), [8, 0.4, 40]);
+  assert.deepEqual(rates('gpt-6.3-astra'), [8, 0.4, 40]);
+  // Long context: $16 input / $60 output on GPT-6.3 Astra per the pricing page.
+  const estimate = _test.estimateCost(usage(300000, 0, 1000), 'gpt-6.3-astra');
+  assert.equal(estimate.longContext, true);
+  assert.ok(Math.abs(estimate.cost - (300000 * 16 + 1000 * 60) / 1e6) < 1e-9);
+  // GPT-5.4 Pro must not fall back to plain GPT-5.4 rates.
+  assert.equal(_test.getPricing('gpt-5.4-pro').input * 1e6, 30);
 });
 
 test('applies the full-request long-context rates above 272K input tokens', () => {

@@ -19,22 +19,27 @@ const capabilities = { cost: true, reasoning: true, rateLimit: true, cache: true
 // Models with a 1.05M context window charge the long-context rates for an entire
 // request once input exceeds 272K tokens: 2x input/cached input and 1.5x output.
 const MODEL_PRICING = {
+  'gpt-5.1': { input: 1.25 / 1e6, cachedInput: 0.125 / 1e6, output: 10.00 / 1e6 },
   'gpt-5.2': { input: 1.75 / 1e6, cachedInput: 0.175 / 1e6, output: 14.00 / 1e6 },
   'gpt-5.3-codex': { input: 1.75 / 1e6, cachedInput: 0.175 / 1e6, output: 14.00 / 1e6 },
   'gpt-5.4-nano': { input: 0.20 / 1e6, cachedInput: 0.02 / 1e6, output: 1.25 / 1e6 },
   'gpt-5.4-mini': { input: 0.75 / 1e6, cachedInput: 0.075 / 1e6, output: 4.50 / 1e6 },
   'gpt-5.4': { input: 2.50 / 1e6, cachedInput: 0.25 / 1e6, output: 15.00 / 1e6, longContext: true },
+  'gpt-5.2-pro': { input: 21.00 / 1e6, cachedInput: 21.00 / 1e6, output: 168.00 / 1e6 },
+  'gpt-5.4-pro': { input: 30.00 / 1e6, cachedInput: 30.00 / 1e6, output: 180.00 / 1e6, longContext: true },
   'gpt-5.5-pro': { input: 30.00 / 1e6, cachedInput: 30.00 / 1e6, output: 180.00 / 1e6, longContext: true },
   'gpt-5.5': { input: 5.00 / 1e6, cachedInput: 0.50 / 1e6, output: 30.00 / 1e6, longContext: true },
   'gpt-5.6-luna': { input: 0.20 / 1e6, cachedInput: 0.02 / 1e6, output: 1.20 / 1e6, longContext: true },
   'gpt-5.6-terra': { input: 2.00 / 1e6, cachedInput: 0.20 / 1e6, output: 12.00 / 1e6, longContext: true },
-  // Promotional rate, listed as available until 2026-11-30.
-  'gpt-5.6-sol': { input: 4.00 / 1e6, cachedInput: 0.40 / 1e6, output: 20.00 / 1e6, longContext: true },
+  'gpt-5.6-sol': { input: 5.00 / 1e6, cachedInput: 0.50 / 1e6, output: 30.00 / 1e6, longContext: true },
   'gpt-5.6': { input: 5.00 / 1e6, cachedInput: 0.50 / 1e6, output: 30.00 / 1e6, longContext: true },
   'gpt-6-luna': { input: 0.10 / 1e6, cachedInput: 0.01 / 1e6, output: 0.50 / 1e6, longContext: true },
   'gpt-6-sol': { input: 2.00 / 1e6, cachedInput: 0.20 / 1e6, output: 10.00 / 1e6, longContext: true },
   'gpt-6-astra': { input: 10.00 / 1e6, cachedInput: 1.00 / 1e6, output: 50.00 / 1e6, longContext: true },
   'gpt-6.1-terra': { input: 1.00 / 1e6, cachedInput: 0.05 / 1e6, output: 5.00 / 1e6, longContext: true },
+  'gpt-6.2-sol': { input: 2.00 / 1e6, cachedInput: 0.10 / 1e6, output: 10.00 / 1e6, longContext: true },
+  'gpt-6.2-astra': { input: 8.00 / 1e6, cachedInput: 0.40 / 1e6, output: 40.00 / 1e6, longContext: true },
+  'gpt-6.3-astra': { input: 8.00 / 1e6, cachedInput: 0.40 / 1e6, output: 40.00 / 1e6, longContext: true },
   'gpt-6.1-sol': { input: 2.00 / 1e6, cachedInput: 0.10 / 1e6, output: 10.00 / 1e6, longContext: true },
 };
 const LONG_CONTEXT_THRESHOLD = 272000;

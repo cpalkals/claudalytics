@@ -34,7 +34,7 @@ function loadSqlite() {
 
 // Fallback pricing, $ per token, used only to back-fill turns where OpenCode
 // recorded $0 - models with no models.dev entry (custom, local, or proxied
-// providers). Rates are the providers' published list prices as of 2026-11-11
+// providers). Rates are the providers' published list prices as of 2026-12-22
 // (Anthropic, OpenAI) and 2026-08-26 (the rest). Cache writes are 1.25x input
 // except on OpenAI models before GPT-5.6, which do not charge for them. Cache
 // reads are 0.1x input except where a row says otherwise. OpenCode records cache
@@ -52,10 +52,10 @@ const MODEL_PRICING = [
   [/(fable|mythos)-5[-.]2(?!\d)/, { input: 8 / M, output: 40 / M, cacheWrite: 10 / M, cacheRead: 0.20 / M }],
   [/(fable|mythos)-5[-.]1(?!\d)/, { input: 10 / M, output: 50 / M, cacheWrite: 12.50 / M, cacheRead: 0.25 / M }],
   [/(fable-5|mythos-5)/, { input: 10 / M, output: 50 / M, cacheWrite: 12.50 / M, cacheRead: 1.00 / M }],
-  [/opus-5[-.]5(?!\d)/, { input: 4 / M, output: 20 / M, cacheWrite: 5 / M, cacheRead: 0.20 / M }],
+  [/opus-5[-.][56](?!\d)/, { input: 4 / M, output: 20 / M, cacheWrite: 5 / M, cacheRead: 0.20 / M }],
   [/(opus-5|opus-4[-.]8|opus-4[-.]7|opus-4[-.]6|opus-4[-.]5)/, { input: 5 / M, output: 25 / M, cacheWrite: 6.25 / M, cacheRead: 0.50 / M }],
   [/opus/, { input: 15 / M, output: 75 / M, cacheWrite: 18.75 / M, cacheRead: 1.50 / M }],
-  [/sonnet-5[-.]5(?!\d)/, { input: 2 / M, output: 10 / M, cacheWrite: 2.50 / M, cacheRead: 0.10 / M }],
+  [/sonnet-5[-.][56](?!\d)/, { input: 2 / M, output: 10 / M, cacheWrite: 2.50 / M, cacheRead: 0.10 / M }],
   [/sonnet-5/, { input: 2 / M, output: 10 / M, cacheWrite: 2.50 / M, cacheRead: 0.20 / M }],
   [/sonnet/, { input: 3 / M, output: 15 / M, cacheWrite: 3.75 / M, cacheRead: 0.30 / M }],
   // Haiku 5.5 charges every token in a request at the higher rates once the
@@ -67,14 +67,15 @@ const MODEL_PRICING = [
   [/haiku-4[-.]5/, { input: 1 / M, output: 5 / M, cacheWrite: 1.25 / M, cacheRead: 0.10 / M }],
   [/haiku/, { input: 0.80 / M, output: 4 / M, cacheWrite: 1.00 / M, cacheRead: 0.08 / M }],
   // OpenAI
+  [/gpt-6[-.][23]-astra/, { input: 8 / M, output: 40 / M, cacheWrite: 10 / M, cacheRead: 0.40 / M }],
+  [/gpt-6[-.]2-sol/, { input: 2 / M, output: 10 / M, cacheWrite: 2.50 / M, cacheRead: 0.10 / M }],
   [/gpt-6-astra/, { input: 10 / M, output: 50 / M, cacheWrite: 12.50 / M, cacheRead: 1.00 / M }],
   [/gpt-6[-.]1-sol/, { input: 2 / M, output: 10 / M, cacheWrite: 2.50 / M, cacheRead: 0.10 / M }],
   [/gpt-6[-.]1-terra/, { input: 1 / M, output: 5 / M, cacheWrite: 1.25 / M, cacheRead: 0.05 / M }],
   [/gpt-6-sol/, { input: 2 / M, output: 10 / M, cacheWrite: 2.50 / M, cacheRead: 0.20 / M }],
   [/gpt-6-luna/, { input: 0.10 / M, output: 0.50 / M, cacheWrite: 0.125 / M, cacheRead: 0.01 / M }],
-  [/gpt-5[-.]5-pro/, { input: 30 / M, output: 180 / M, cacheWrite: 0, cacheRead: 30 / M }],
-  // Promotional rate, listed as available until 2026-11-30.
-  [/gpt-5[-.]6-sol/, { input: 4 / M, output: 20 / M, cacheWrite: 5 / M, cacheRead: 0.40 / M }],
+  [/gpt-5[-.][45]-pro/, { input: 30 / M, output: 180 / M, cacheWrite: 0, cacheRead: 30 / M }],
+  [/gpt-5[-.]6-sol/, { input: 5 / M, output: 30 / M, cacheWrite: 6.25 / M, cacheRead: 0.50 / M }],
   [/gpt-5[-.]6-luna/, { input: 0.20 / M, output: 1.20 / M, cacheWrite: 0.25 / M, cacheRead: 0.02 / M }],
   [/gpt-5[-.]6-terra/, { input: 2.00 / M, output: 12 / M, cacheWrite: 2.50 / M, cacheRead: 0.20 / M }],
   [base('gpt-5[-.]6'), { input: 5.00 / M, output: 30 / M, cacheWrite: 6.25 / M, cacheRead: 0.50 / M }],

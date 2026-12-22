@@ -64,6 +64,8 @@ test('prices Fable 5.2, Sonnet 5.5 and Haiku 5.5 at their own rates', () => {
   assert.deepEqual(all('claude-fable-5-2'), [8, 40, 10, 16, 0.2]);
   assert.deepEqual(all('claude-mythos-5-2'), [8, 40, 10, 16, 0.2]);
   assert.deepEqual(all('claude-sonnet-5-5'), [2, 10, 2.5, 4, 0.1]);
+  assert.deepEqual(all('claude-sonnet-5-6'), [2, 10, 2.5, 4, 0.1]);
+  assert.deepEqual(all('claude-opus-5-6'), [4, 20, 5, 8, 0.2]);
   assert.deepEqual(all('claude-haiku-5-5'), [0.1, 0.5, 0.125, 0.2, 0.01]);
   // Their predecessors keep their own rates.
   assert.deepEqual(all('claude-sonnet-5'), [2, 10, 2.5, 4, 0.2]);

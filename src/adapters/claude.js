@@ -39,8 +39,8 @@ function summarizeLimitHits(hits) {
 // Anthropic API per-token pricing (estimate; subscription billing differs).
 // Cache writes are 1.25x input for the 5-minute TTL and 2x for the 1-hour TTL.
 // Cache reads are 0.1x input, except Fable/Mythos 5.1 and 5.2 (0.025x) and
-// Opus 5.5 / Sonnet 5.5 (0.05x).
-// List rates as of 2026-11-11: https://platform.claude.com/docs/en/about-claude/pricing
+// Opus 5.5/5.6 and Sonnet 5.5/5.6 (0.05x). Mythos shares Fable's rates.
+// List rates as of 2026-12-22: https://platform.claude.com/docs/en/about-claude/pricing
 const rates = (input, output, readMultiplier = 0.1) => ({
   input: input / 1e6,
   output: output / 1e6,
@@ -72,11 +72,11 @@ const PRICING_RULES = [
   [/(fable|mythos)-5[-.]2(?!\d)/, MODEL_PRICING['fable-5.2']],
   [/(fable|mythos)-5[-.]1(?!\d)/, MODEL_PRICING['fable-5.1']],
   [/(fable|mythos)/, MODEL_PRICING['fable-5']],
-  [/opus-5[-.]5(?!\d)/, MODEL_PRICING['opus-5.5']],
+  [/opus-5[-.][56](?!\d)/, MODEL_PRICING['opus-5.5']],
   // Opus 4.5 introduced the $5/$25 tier and every release since has kept it.
   [/opus-(5|4[-.](5|6|7|8|9))/, MODEL_PRICING['opus-5']],
   [/opus/, MODEL_PRICING['opus-4.0']],
-  [/sonnet-5[-.]5(?!\d)/, MODEL_PRICING['sonnet-5.5']],
+  [/sonnet-5[-.][56](?!\d)/, MODEL_PRICING['sonnet-5.5']],
   [/sonnet-5/, MODEL_PRICING['sonnet-5']],
   [/sonnet/, MODEL_PRICING.sonnet],
   [/haiku-5[-.]5(?!\d)/, MODEL_PRICING['haiku-5.5']],

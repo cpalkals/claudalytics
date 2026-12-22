@@ -128,7 +128,12 @@ test('prices the current Claude and GPT-6 releases at their own rates', () => {
   assert.deepEqual(r('gpt-6.1-terra'), [1, 5, 1.25, 0.05]);
   assert.deepEqual(r('gpt-6-sol'), [2, 10, 2.5, 0.2]);
   assert.deepEqual(r('gpt-6-luna'), [0.1, 0.5, 0.125, 0.01]);
-  assert.deepEqual(r('gpt-5.6-sol'), [4, 20, 5, 0.4]);
+  assert.deepEqual(r('gpt-5.6-sol'), [5, 30, 6.25, 0.5]);
+  assert.deepEqual(r('claude-opus-5-6'), [4, 20, 5, 0.2]);
+  assert.deepEqual(r('claude-sonnet-5-6'), [2, 10, 2.5, 0.1]);
+  assert.deepEqual(r('gpt-6.2-sol'), [2, 10, 2.5, 0.1]);
+  assert.deepEqual(r('gpt-6.3-astra'), [8, 40, 10, 0.4]);
+  assert.deepEqual(r('gpt-6.2-astra'), [8, 40, 10, 0.4]);
 });
 
 test('Haiku 5.5 switches every token to the long-prompt rates above 100K prompt tokens', () => {
